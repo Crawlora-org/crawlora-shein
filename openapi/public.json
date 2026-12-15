@@ -1,0 +1,3423 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "shein.AggregationFilters": {
+      "properties": {
+        "category": {
+          "$ref": "#/definitions/shein.FacetCategory"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/shein.FacetGroup"
+          },
+          "type": "array"
+        },
+        "keyword": {
+          "example": "dress",
+          "type": "string"
+        },
+        "max_price": {
+          "example": "569",
+          "type": "string"
+        },
+        "min_price": {
+          "example": "18",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.AutocompleteResponse": {
+      "properties": {
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/shein.AutocompleteSuggestion"
+          },
+          "type": "array"
+        },
+        "word": {
+          "example": "dres",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.AutocompleteSuggestion": {
+      "properties": {
+        "type": {
+          "example": "common",
+          "type": "string"
+        },
+        "word": {
+          "example": "Dress For Women",
+          "type": "string"
+        },
+        "word_id": {
+          "example": "163784",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.BrandCategory": {
+      "properties": {
+        "cat_id": {
+          "example": "2030",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Clothing",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.BrandsResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.BrandCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.CategoryNode"
+          },
+          "type": "array"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/shein.Filter"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CategoryFiltersResponse": {
+      "properties": {
+        "cat_id": {
+          "example": "1766",
+          "type": "string"
+        },
+        "currency": {
+          "example": "HK$",
+          "type": "string"
+        },
+        "filters": {
+          "items": {
+            "$ref": "#/definitions/shein.Filter"
+          },
+          "type": "array"
+        },
+        "max_price": {
+          "example": 569,
+          "type": "number"
+        },
+        "min_price": {
+          "example": 18,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CategoryGoodsResponse": {
+      "properties": {
+        "cat_id": {
+          "example": "1727",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Dresses",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/shein.Product"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 1187,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CategoryNavResponse": {
+      "properties": {
+        "cat_id": {
+          "example": "1766",
+          "type": "string"
+        },
+        "navs": {
+          "description": "Navs lists every sub-navigation entry once. For departments that\ngroup their entries under tabs it is the de-duplicated union of all tabs.",
+          "items": {
+            "$ref": "#/definitions/shein.NavTab"
+          },
+          "type": "array"
+        },
+        "tabs": {
+          "description": "Tabs is upstream's grouping of the entries (for example the Kids\ndepartment's \"all\", boys, girls, brands and age tabs). Only present when\nSHEIN groups the category's entries under tabs.",
+          "items": {
+            "$ref": "#/definitions/shein.NavTabGroup"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CategoryNode": {
+      "properties": {
+        "cat_id": {
+          "example": "2030",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Clothing",
+          "type": "string"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/definitions/shein.CategoryNode"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.ColorVariant": {
+      "properties": {
+        "color_image": {
+          "type": "string"
+        },
+        "color_name": {
+          "example": "Blue",
+          "type": "string"
+        },
+        "goods_id": {
+          "example": "162996968",
+          "type": "string"
+        },
+        "goods_sn": {
+          "example": "sz25081190840936964",
+          "type": "string"
+        },
+        "goods_url_name": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.CountriesResponse": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/shein.Storefront"
+          },
+          "type": "array"
+        },
+        "default_country": {
+          "example": "HK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.DealCategory": {
+      "properties": {
+        "cat_id": {
+          "example": "4436",
+          "type": "string"
+        },
+        "name": {
+          "example": "Women Apparel",
+          "type": "string"
+        },
+        "type": {
+          "example": "realCategory",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.DealProduct": {
+      "properties": {
+        "brand_code": {
+          "example": "1qmfm",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "12476",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Long Dresses",
+          "type": "string"
+        },
+        "color_img": {
+          "type": "string"
+        },
+        "comment_avg": {
+          "example": "4.68",
+          "type": "string"
+        },
+        "comment_count": {
+          "example": 1001,
+          "type": "integer"
+        },
+        "detail_images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "goods_id": {
+          "example": "163003837",
+          "type": "string"
+        },
+        "goods_img": {
+          "type": "string"
+        },
+        "goods_name": {
+          "example": "Sweetra Women's Oblique Shoulder Fitted Bandeau Dress",
+          "type": "string"
+        },
+        "goods_sn": {
+          "example": "sz25081193234595996",
+          "type": "string"
+        },
+        "goods_url_name": {
+          "example": "Sweetra-Women-s-Oblique-Shoulder-Fitted-Bandeau-Dress",
+          "type": "string"
+        },
+        "is_new_coupon": {
+          "example": false,
+          "type": "boolean"
+        },
+        "mall_code": {
+          "example": "1",
+          "type": "string"
+        },
+        "on_sale": {
+          "example": true,
+          "type": "boolean"
+        },
+        "retail_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sale_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sold_out": {
+          "example": false,
+          "type": "boolean"
+        },
+        "spu": {
+          "example": "z250520775866",
+          "type": "string"
+        },
+        "store_code": {
+          "example": "7945614031",
+          "type": "string"
+        },
+        "usd_price": {
+          "example": "$15.16",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.DealTabsResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.DealCategory"
+          },
+          "type": "array"
+        },
+        "for_you_tab": {
+          "example": "For You",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.DealsProductsResponse": {
+      "properties": {
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/shein.DealProduct"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 3000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shein.FacetCategory": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/shein.FacetCategory"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "2030",
+          "type": "string"
+        },
+        "name": {
+          "example": "Women Clothing",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.FacetGroup": {
+      "properties": {
+        "id": {
+          "example": "87",
+          "type": "string"
+        },
+        "name": {
+          "example": "Size",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/shein.FacetOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.FacetOption": {
+      "properties": {
+        "id": {
+          "example": "87_757",
+          "type": "string"
+        },
+        "name": {
+          "example": "XXS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.Filter": {
+      "properties": {
+        "node_id": {
+          "example": "87",
+          "type": "string"
+        },
+        "node_name": {
+          "example": "Size",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/shein.FilterOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.FilterOption": {
+      "properties": {
+        "node_id": {
+          "example": "87_757",
+          "type": "string"
+        },
+        "node_name": {
+          "example": "XXS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.Keyword": {
+      "properties": {
+        "from": {
+          "example": "search",
+          "type": "string"
+        },
+        "type": {
+          "example": "goods_pool",
+          "type": "string"
+        },
+        "word": {
+          "example": "Mother And Daughter",
+          "type": "string"
+        },
+        "word_id": {
+          "example": "199828",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.NavTab": {
+      "properties": {
+        "goods_id": {
+          "example": "52544880",
+          "type": "string"
+        },
+        "nav_id": {
+          "example": "1738",
+          "type": "string"
+        },
+        "nav_img": {
+          "type": "string"
+        },
+        "nav_name": {
+          "example": "T-Shirts",
+          "type": "string"
+        },
+        "nav_type": {
+          "example": "1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.NavTabGroup": {
+      "properties": {
+        "navs": {
+          "items": {
+            "$ref": "#/definitions/shein.NavTab"
+          },
+          "type": "array"
+        },
+        "tab_id": {
+          "example": "2031_24364018_2",
+          "type": "string"
+        },
+        "tab_name": {
+          "example": "男童",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.Product": {
+      "properties": {
+        "brand_code": {
+          "example": "1qmfm",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "12476",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Long Dresses",
+          "type": "string"
+        },
+        "color_img": {
+          "type": "string"
+        },
+        "comment_avg": {
+          "example": "4.68",
+          "type": "string"
+        },
+        "comment_count": {
+          "example": 1001,
+          "type": "integer"
+        },
+        "detail_images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "goods_id": {
+          "example": "163003837",
+          "type": "string"
+        },
+        "goods_img": {
+          "type": "string"
+        },
+        "goods_name": {
+          "example": "Sweetra Women's Oblique Shoulder Fitted Bandeau Dress",
+          "type": "string"
+        },
+        "goods_sn": {
+          "example": "sz25081193234595996",
+          "type": "string"
+        },
+        "goods_url_name": {
+          "example": "Sweetra-Women-s-Oblique-Shoulder-Fitted-Bandeau-Dress",
+          "type": "string"
+        },
+        "mall_code": {
+          "example": "1",
+          "type": "string"
+        },
+        "on_sale": {
+          "example": true,
+          "type": "boolean"
+        },
+        "retail_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sale_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sold_out": {
+          "example": false,
+          "type": "boolean"
+        },
+        "spu": {
+          "example": "z250520775866",
+          "type": "string"
+        },
+        "store_code": {
+          "example": "7945614031",
+          "type": "string"
+        },
+        "usd_price": {
+          "example": "$15.16",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.ProductDetail": {
+      "properties": {
+        "brand_code": {
+          "example": "1qmfm",
+          "type": "string"
+        },
+        "category_id": {
+          "example": "12476",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Dresses",
+          "type": "string"
+        },
+        "color_variants": {
+          "items": {
+            "$ref": "#/definitions/shein.ColorVariant"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "goods_id": {
+          "example": "163003837",
+          "type": "string"
+        },
+        "goods_name": {
+          "example": "Sweetra Women's Oblique Shoulder Fitted Bandeau Dress",
+          "type": "string"
+        },
+        "goods_sn": {
+          "example": "sz25081193234595996",
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "on_sale": {
+          "example": true,
+          "type": "boolean"
+        },
+        "retail_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sale_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "size_guide_url": {
+          "type": "string"
+        },
+        "sizes": {
+          "items": {
+            "$ref": "#/definitions/shein.SizeOption"
+          },
+          "type": "array"
+        },
+        "skus": {
+          "items": {
+            "$ref": "#/definitions/shein.SkuVariant"
+          },
+          "type": "array"
+        },
+        "store_code": {
+          "example": "7945614031",
+          "type": "string"
+        },
+        "usd_price": {
+          "example": "$15.16",
+          "type": "string"
+        },
+        "video_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.SearchKeywordsResponse": {
+      "properties": {
+        "keywords": {
+          "items": {
+            "$ref": "#/definitions/shein.Keyword"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.SearchProductsResponse": {
+      "properties": {
+        "keyword": {
+          "example": "dress",
+          "type": "string"
+        },
+        "origin_word": {
+          "example": "dress",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/shein.Product"
+          },
+          "type": "array"
+        },
+        "suggest_words": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 6535,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shein.SizeOption": {
+      "properties": {
+        "attr_id": {
+          "example": "87",
+          "type": "string"
+        },
+        "attr_name": {
+          "example": "Size",
+          "type": "string"
+        },
+        "attr_value_id": {
+          "example": "757",
+          "type": "string"
+        },
+        "attr_value_name": {
+          "example": "XXS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.SkuVariant": {
+      "properties": {
+        "retail_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sale_price": {
+          "example": "HK$119.00",
+          "type": "string"
+        },
+        "sku_code": {
+          "example": "I6ar22eezl2i",
+          "type": "string"
+        },
+        "sku_sale_attr": {
+          "type": "string"
+        },
+        "stock": {
+          "example": "20",
+          "type": "string"
+        },
+        "usd_price": {
+          "example": "$15.16",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.StoreCategory": {
+      "properties": {
+        "category_id": {
+          "example": "1767",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Bottoms",
+          "type": "string"
+        },
+        "level": {
+          "example": 3,
+          "type": "integer"
+        },
+        "product_count": {
+          "example": 205,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shein.StoreProductsResponse": {
+      "properties": {
+        "category_id": {
+          "example": "1766",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/shein.Product"
+          },
+          "type": "array"
+        },
+        "store_code": {
+          "example": "1813776918",
+          "type": "string"
+        },
+        "total": {
+          "example": 156,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "shein.StoreResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.StoreCategory"
+          },
+          "type": "array"
+        },
+        "followers": {
+          "example": "231K",
+          "type": "string"
+        },
+        "is_brand_store": {
+          "example": false,
+          "type": "boolean"
+        },
+        "is_choices_store": {
+          "example": false,
+          "type": "boolean"
+        },
+        "is_lifestyle_store": {
+          "example": false,
+          "type": "boolean"
+        },
+        "is_trends_store": {
+          "example": true,
+          "type": "boolean"
+        },
+        "seller_label": {
+          "example": "Brand",
+          "type": "string"
+        },
+        "store_code": {
+          "example": "1813776918",
+          "type": "string"
+        },
+        "store_logo": {
+          "type": "string"
+        },
+        "store_name": {
+          "example": "COUREZ",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.Storefront": {
+      "properties": {
+        "country": {
+          "example": "SA",
+          "type": "string"
+        },
+        "currency_symbol": {
+          "example": "SR",
+          "type": "string"
+        },
+        "name": {
+          "example": "Saudi Arabia",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.TrendCollection": {
+      "properties": {
+        "tab_id": {
+          "example": "6810",
+          "type": "string"
+        },
+        "tab_name": {
+          "example": "#Elegant Affair Collection",
+          "type": "string"
+        },
+        "tab_name_en": {
+          "type": "string"
+        },
+        "tab_type": {
+          "example": "trend",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.TrendFilterCategory": {
+      "properties": {
+        "cat_id": {
+          "example": "2030",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Clothing",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.TrendingCategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.TrendingCategory"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.TrendingCategory": {
+      "properties": {
+        "cat_id": {
+          "example": "1930",
+          "type": "string"
+        },
+        "category_name": {
+          "example": "Women Denim",
+          "type": "string"
+        },
+        "goods_id": {
+          "example": "425338947",
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "store_code": {
+          "example": "1813776918",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.TrendingFiltersResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/shein.TrendFilterCategory"
+          },
+          "type": "array"
+        },
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/shein.TrendCollection"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "shein.aggregationFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.AggregationFilters"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.autocompleteResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.AutocompleteResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.brandsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.BrandsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.categoryFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.CategoryFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.categoryGoodsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.CategoryGoodsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.categoryNavResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.CategoryNavResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.countriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.CountriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.dealTabsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.DealTabsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.dealsProductsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.DealsProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.productDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.ProductDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.productsSearchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.SearchProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.searchKeywordsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.SearchKeywordsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.storeProductsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.StoreProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.storeResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.StoreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.trendingCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.TrendingCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "shein.trendingFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/shein.TrendingFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/shein/brands": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the brand channel's category tabs with ids usable with `/shein/category/goods` and `/shein/products/search`.",
+        "operationId": "shein-brands",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.brandsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN brand channel categories",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SHEIN's department category tree (about 19 departments such as Women Clothing, Kids, Electronics and Pet Supplies, each with its sub-category ids) plus, when SHEIN provides it, the global attribute filter taxonomy (sizes, colors, materials, …). Use the returned `cat_id` values with `/shein/category/nav`, `/shein/category/filters` and `/shein/category/goods`.",
+        "operationId": "shein-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN category tree and global filters",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/category/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the filter facets for a SHEIN category by the required numeric `cat_id`, such as sizes, colours and composition. Each group has a `node_id`, `node_name` and a list of options with their own ids and names. Also returns `min_price`, `max_price` and the `currency`.",
+        "operationId": "shein-category-filters",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN category id",
+            "in": "query",
+            "name": "cat_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1766"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.categoryFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN category filter facets",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/category/goods": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists products in a SHEIN category, by the required numeric `cat_id`. `page` starts at 1 and `page_size` is 1-20 (default 20); `sort` is a non-negative integer, `0` by default. Each product has its id, name, images, sale, retail and USD prices, rating, review count, and `on_sale` and `sold_out` flags. `total` is the category's listing count.",
+        "operationId": "shein-category-goods",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN category id",
+            "in": "query",
+            "name": "cat_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1727"
+          },
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, 1-20 (default 20)",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "SHEIN sort code: a non-negative integer. `0` is the default (recommended). Other codes are accepted and forwarded as-is; the full code-to-meaning mapping has not been live-verified yet (see the endpoint markdown), so callers relying on a specific ordering should confirm behavior empirically.",
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "0"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.categoryGoodsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN category product listing",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/category/nav": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the subcategory navigation tabs for a SHEIN category, by the required numeric `cat_id`. Each tab has its `nav_id`, `nav_name`, `nav_type`, `nav_img` and the `goods_id` of a representative product. `nav_type` 1 and 4 are category ids, 3 brand ids and 5 curated selections. Departments that SHEIN groups under tabs (for example Kids 2031 or Home & Kitchen 2032) list every entry once in `navs` and also return the grouping in `tabs`, each with its `tab_id`, `tab_name` and `navs`.",
+        "operationId": "shein-category-nav",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN category id",
+            "in": "query",
+            "name": "cat_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1766"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.categoryNavResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN category nav tabs",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/countries": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the SHEIN storefront countries accepted by the optional `country` parameter of the SHEIN product, category, store, deal and search endpoints, with each storefront's name and the currency symbol SHEIN prices it in (for example `SA` Saudi Arabia, `SR`). `default_country` is the storefront used when `country` is omitted (`HK`, priced in HKD). The list is the set verified live against SHEIN's app API on 2026-12-07: codes outside it get a generic fallback storefront upstream, so the API rejects them instead.",
+        "operationId": "shein-countries",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.countriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN storefront countries",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/deals/products": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of SHEIN's coupon/deal product pool (≈3,000 items at the time of writing), with the same normalized product-card fields as product search plus an `is_new_coupon` flag. Paging is 1-based; `page_size` is capped at 20 by the upstream.",
+        "operationId": "shein-deals-products",
+        "parameters": [
+          {
+            "description": "1-based page number (default 1)",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Products per page, 1-20 (default 10)",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.dealsProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN coupon and deal products",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/deals/tabs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the deal-landing tabs and categories (ids usable with `/shein/category/goods` and `/shein/deals/products`).",
+        "operationId": "shein-deals-tabs",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.dealTabsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN deal category tabs",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/products/aggregation-filters": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the filter facets for a SHEIN search, given the required `keyword` and an optional `cat_id` that narrows them. The response has filter groups (id, name, options), a recursive `category` drill-down with `children`, and the `min_price` and `max_price` for the query.",
+        "operationId": "shein-products-aggregation-filters",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "dress"
+          },
+          {
+            "description": "Numeric SHEIN category id, narrows the facets",
+            "in": "query",
+            "name": "cat_id",
+            "type": "string",
+            "x-example": "12476"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.aggregationFiltersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN search aggregation filters",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/products/detail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a SHEIN product by the required numeric `goods_id`; `goods_sn` is accepted but currently ignored. The response has the name, description, category, brand code, sale, retail and USD prices, images, video URL, size options, per-SKU stock and prices, and colour variants.",
+        "operationId": "shein-products-detail",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN goods id (from a search result's goods_id)",
+            "in": "query",
+            "name": "goods_id",
+            "required": true,
+            "type": "string",
+            "x-example": "163003837"
+          },
+          {
+            "description": "SHEIN goods serial number (accepted but currently ignored)",
+            "in": "query",
+            "name": "goods_sn",
+            "type": "string",
+            "x-example": "sz25081193234595996"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.productDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN product detail",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/products/search": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches SHEIN products for the required `keyword`. `page` starts at 1, `page_size` is 1-20 and defaults to 20, and `sort` is a non-negative integer, `0` by default. A query with no matches returns an empty `products` list with `total` 0. Each product card has its id, name, images, prices, rating, review count and stock flags. Also returns `total` and spelling suggestions in `suggest_words`.",
+        "operationId": "shein-products-search",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string",
+            "x-example": "dress"
+          },
+          {
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Results per page, 1-20 (default 20)",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "SHEIN sort code: a non-negative integer. `0` is the default (recommended). Other codes are accepted and forwarded as-is; the full code-to-meaning mapping has not been live-verified yet (see the endpoint markdown), so callers relying on a specific ordering should confirm behavior empirically.",
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "0"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.productsSearchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN product search",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/search/autocomplete": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SHEIN search suggestions for a partial query in the required `word`. Each suggestion has its `word`, `word_id` and `type`. A word with no matching phrase returns an empty list, not an error.",
+        "operationId": "shein-search-autocomplete",
+        "parameters": [
+          {
+            "description": "Partial search query",
+            "in": "query",
+            "name": "word",
+            "required": true,
+            "type": "string",
+            "x-example": "dres"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.autocompleteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN search autocomplete",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/search/keywords": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the trending search keywords SHEIN shows in its search box. `scene` defaults to `trendStoreChannel` and `word_type` to `1`. Each keyword has its `word`, `word_id`, `type` and `from`.",
+        "operationId": "shein-search-keywords",
+        "parameters": [
+          {
+            "description": "Keyword scene: 1-64 letters, digits or underscores. Only trendStoreChannel is verified.",
+            "in": "query",
+            "name": "scene",
+            "type": "string",
+            "x-example": "trendStoreChannel"
+          },
+          {
+            "description": "Keyword type: a 1-3 digit number. Only 1 is verified.",
+            "in": "query",
+            "name": "word_type",
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.searchKeywordsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN trending search keywords",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/store": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a SHEIN store/seller profile — name, logo, follower count, seller label, store-type flags — plus the categories the store sells into, by the numeric `store_code` that product search/category/detail results already return. Use the returned `category_id` with `/shein/store/products` to list that category's products.",
+        "operationId": "shein-store",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN store code, as returned in product cards",
+            "in": "query",
+            "name": "store_code",
+            "required": true,
+            "type": "string",
+            "x-example": "1813776918"
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.storeResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN store profile and categories",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/store/products": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the product listing for one category of a SHEIN store. `store_code` comes from a product card or `/shein/store`; `category_id` from `/shein/store`. `page_size` is capped at 20 (the upstream limit). Product cards use the same normalized fields as product search.",
+        "operationId": "shein-store-products",
+        "parameters": [
+          {
+            "description": "Numeric SHEIN store code",
+            "in": "query",
+            "name": "store_code",
+            "required": true,
+            "type": "string",
+            "x-example": "1813776918"
+          },
+          {
+            "description": "Numeric store category id from /shein/store",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1766"
+          },
+          {
+            "description": "1-based page number (default 1)",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Products per page, 1-20 (default 20)",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Storefront country, an ISO 3166-1 alpha-2 code listed by GET /shein/countries (case-insensitive). Prices, currency, catalogue and stock follow that country's SHEIN storefront; omit for the default Hong Kong storefront (HKD). Unsupported codes return 400.",
+            "enum": [
+              "AD",
+              "AE",
+              "AL",
+              "AM",
+              "AO",
+              "AR",
+              "AT",
+              "AU",
+              "BA",
+              "BE",
+              "BG",
+              "BH",
+              "BR",
+              "BY",
+              "CA",
+              "CH",
+              "CL",
+              "CO",
+              "CR",
+              "CY",
+              "CZ",
+              "DE",
+              "DK",
+              "DO",
+              "DZ",
+              "EC",
+              "EE",
+              "EG",
+              "ES",
+              "FI",
+              "FR",
+              "GB",
+              "GE",
+              "GH",
+              "GR",
+              "GT",
+              "GY",
+              "HK",
+              "HR",
+              "HU",
+              "ID",
+              "IE",
+              "IL",
+              "IS",
+              "IT",
+              "JO",
+              "JP",
+              "KR",
+              "KW",
+              "KZ",
+              "LB",
+              "LI",
+              "LT",
+              "LU",
+              "LV",
+              "MA",
+              "MC",
+              "MD",
+              "ME",
+              "MK",
+              "MN",
+              "MT",
+              "MX",
+              "MY",
+              "NG",
+              "NL",
+              "NO",
+              "NZ",
+              "OM",
+              "PE",
+              "PH",
+              "PK",
+              "PL",
+              "PR",
+              "PT",
+              "QA",
+              "RO",
+              "RS",
+              "RU",
+              "SA",
+              "SE",
+              "SG",
+              "SI",
+              "SK",
+              "SM",
+              "TH",
+              "TR",
+              "TT",
+              "TW",
+              "UA",
+              "US",
+              "UY",
+              "VA",
+              "VN",
+              "ZA",
+              "ZM"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "SA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.storeProductsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN store category products",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/trending/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns SHEIN's trending-category cards: the category id/name list with a representative `store_code` and `goods_id` per category. Pair with `/shein/category/goods` (by `cat_id`) or `/shein/store` (by `store_code`).",
+        "operationId": "shein-trending-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.trendingCategoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN trending categories",
+        "tags": [
+          "shein"
+        ]
+      }
+    },
+    "/shein/trending/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the trending channel's collection tabs (e.g. \"#Dot Charm\") and the category filters available on the trending surface. Pair with `/shein/trending/categories` and `/shein/category/goods`.",
+        "operationId": "shein-trending-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/shein.trendingFiltersResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "SHEIN trending filters",
+        "tags": [
+          "shein"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "shein"
+    }
+  ]
+}
